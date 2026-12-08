@@ -27,13 +27,14 @@ function answer(text: string): ReactNode {
 export function Faq({ tone }: { tone: Tone }) {
   return (
     <Section id="faq" tone={tone} labelledBy="faq-title">
-      <div className="container-page grid gap-8 md:grid-cols-[0.8fr_1.4fr] md:gap-16">
-        <Reveal>
+      <div className="container-page grid gap-8 md:grid-cols-[0.8fr_1.4fr] md:gap-16 lg:gap-24">
+        {/* no computador o título acompanha a rolagem enquanto as respostas passam */}
+        <Reveal className="md:sticky md:top-28 md:self-start">
           <h2 id="faq-title" className="t-h2">
             Perguntas frequentes
           </h2>
         </Reveal>
-        <Reveal>
+        <Reveal i={1}>
           <Accordion items={faq.map((f) => ({ q: f.q, a: answer(f.a) }))} />
         </Reveal>
       </div>

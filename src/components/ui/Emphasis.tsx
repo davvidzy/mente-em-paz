@@ -1,7 +1,7 @@
 import { splitEmphasis } from "../../lib/format";
 
 /** Renderiza texto de configuração com trechos **em destaque**. */
-export function Emphasis({ text, markClass = "em-mark" }: { text: string; markClass?: string }) {
+export function Emphasis({ text, markClass = "em-mark", plainClass }: { text: string; markClass?: string; plainClass?: string }) {
   return (
     <>
       {splitEmphasis(text).map((s, i) =>
@@ -10,7 +10,7 @@ export function Emphasis({ text, markClass = "em-mark" }: { text: string; markCl
             {s.text}
           </span>
         ) : (
-          <span key={i}>{s.text}</span>
+          <span key={i} className={plainClass}>{s.text}</span>
         ),
       )}
     </>

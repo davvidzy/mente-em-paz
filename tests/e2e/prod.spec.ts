@@ -64,12 +64,18 @@ test.describe("Build de produção", () => {
     // mockup do portal entre a descrição e o CTA, já carregado
     const mockup = page.locator("[data-hero] img[data-hero-mockup]");
     await expect.poll(() => mockup.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
-    const [descBottom, mockTop, mockBottom, ctaTop] = await page.evaluate(() => {
+    const [descBottom, mockTop, mockBottom, ctaTop, descRight, mockLeft] = await page.evaluate(() => {
       const r = (s: string) => document.querySelector(s)!.getBoundingClientRect();
-      return [r("#hero-title + p").bottom, r("[data-hero-mockup]").top, r("[data-hero-mockup]").bottom, r("[data-hero] a[href='#planos']").top];
+      return [r("#hero-title + p").bottom, r("[data-hero-mockup]").top, r("[data-hero-mockup]").bottom, r("[data-hero] a[href='#planos']").top, r("#hero-title + p").right, r("[data-hero-mockup]").left];
     });
-    expect(mockTop).toBeGreaterThan(descBottom);
-    expect(ctaTop).toBeGreaterThan(mockBottom);
+    if ((page.viewportSize()?.width ?? 0) >= 1024) {
+      // computador: duas colunas, texto e CTA à esquerda, mockup à direita
+      expect(mockLeft).toBeGreaterThan(descRight);
+    } else {
+      // celular e tablet: coluna única, mockup entre a descrição e o CTA
+      expect(mockTop).toBeGreaterThan(descBottom);
+      expect(ctaTop).toBeGreaterThan(mockBottom);
+    }
     await expect(page.locator("[data-dev-placeholder]")).toHaveCount(0);
     await expect(page.locator("body")).not.toContainText("Placeholder");
 

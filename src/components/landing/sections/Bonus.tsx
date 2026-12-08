@@ -40,6 +40,7 @@ export function Bonus({ tone }: { tone: Tone }) {
             <Reveal
               as="li"
               key={b.name}
+              i={i % 5}
               className="w-[calc((100%-12px)/2)] sm:w-[calc((100%-32px)/3)] xl:w-[calc((100%-64px)/5)]"
             >
               <BonusCard bonus={b} number={i + 1} />
@@ -81,7 +82,7 @@ export function Bonus({ tone }: { tone: Tone }) {
  */
 function BonusCard({ bonus, number }: { bonus: BonusItem; number: number }) {
   return (
-    <article className="card flex h-full flex-col overflow-hidden shadow-(--shadow-soft)">
+    <article className="card lift flex h-full flex-col overflow-hidden shadow-(--shadow-soft)">
       {bonus.image ? (
         // aproximado 10%: a arte tem margem larga em volta do celular e da capa
         <div className="overflow-hidden border-b border-line bg-canvas">

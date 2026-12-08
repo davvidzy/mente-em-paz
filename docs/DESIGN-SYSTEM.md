@@ -164,7 +164,10 @@ Nunca usar sombras pretas duras, brilhos externos ou bordas luminosas.
 - **"Respiração"** (indicador de carregamento/áudio tocando): escala 0.92 → 1.06, 2.4s, em loop.
 - Carrossel infinito: linear, pausa no hover/foco.
 - **`prefers-reduced-motion: reduce` é obrigatório:** desligar animações e transições, e o carrossel vira rolagem manual.
-- Nada de bounce, parallax pesado, piscar ou animação que distraia da leitura.
+- **Abertura da hero (site):** título (blur → nítido + sobe), texto, CTA e mockup entram em sequência de ~1,2s; anéis e lua se desenham (stroke) e depois "respiram" (escala 1 → 1,035, 11s).
+- **Revelar ao rolar (site):** só CSS (`animation-timeline: view()`), irmãos escalonados por `--i`; sem suporte (Firefox) a página aparece parada.
+- **Ambiente (site):** brilho sálvia à deriva, pensamentos da seção de identificação flutuando ±5px, luas do rodapé girando (180–240s), fio de progresso de leitura no header, reflexo que passa no selo do plano em destaque.
+- Nada de bounce, parallax pesado (só o leve deslocamento dos anéis da hero), piscar ou animação que distraia da leitura.
 
 ---
 

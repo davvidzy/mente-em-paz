@@ -21,14 +21,16 @@ export function Program({ tone }: { tone: Tone }) {
   return (
     <Section id="biblioteca" tone={tone} labelledBy="biblioteca-title">
       <div className="container-page">
-        <div className="mx-auto max-w-[760px]">
+        <div className="mx-auto max-w-[760px] lg:max-w-[980px]">
           <SectionHead id="biblioteca-title" center title={fill(c.title, { n: program.nights.length })} text={c.text} />
 
-          <ol className="mt-8 grid grid-cols-3 gap-2 md:mt-10 md:gap-4" aria-label="Como funciona">
+          <ol className="relative mt-8 grid grid-cols-3 gap-2 md:mt-10 md:gap-4 lg:mt-14" aria-label="Como funciona">
+            {/* fio que liga os três passos no computador */}
+            <span aria-hidden className="absolute left-[16.7%] right-[16.7%] top-[22px] hidden h-px bg-linear-to-r from-line via-sage to-line lg:block" />
             {c.steps.map((s, i) => {
               const Icon = stepIcons[i % stepIcons.length];
               return (
-                <li key={s} className="flex flex-col items-center gap-2 text-center">
+                <Reveal as="li" i={i} key={s} className="relative flex flex-col items-center gap-2 text-center">
                   <span className="relative grid size-11 place-items-center rounded-full bg-sage/30 text-brand">
                     <Icon aria-hidden className="size-[18px]" strokeWidth={1.6} />
                     {/* número só visual: a lista ordenada (<ol>) já anuncia a posição */}
@@ -37,17 +39,17 @@ export function Program({ tone }: { tone: Tone }) {
                     </span>
                   </span>
                   <span className="text-[14px] font-medium leading-snug text-brand md:text-[15.5px]">{s}</span>
-                </li>
+                </Reveal>
               );
             })}
           </ol>
 
-          <ol id="biblioteca-lista" className="mt-9 space-y-3 md:mt-11" data-library>
+          <ol id="biblioteca-lista" className="mt-9 grid gap-3 md:mt-11 lg:mt-14 lg:grid-cols-2 lg:gap-4" data-library>
             {program.nights.slice(0, open ? undefined : PREVIEW).map((n, i) => {
               const essencial = i < program.essencialNights;
               const meta = [n.minutes ? `${n.minutes} min` : "", essencial ? c.essencialTag : ""].filter(Boolean).join(" · ");
               return (
-                <Reveal as="li" key={n.title} className="card flex items-center gap-4 px-4 py-3.5 sm:px-5 sm:py-4">
+                <Reveal as="li" i={i % 2} key={n.title} className="card lift flex items-center gap-4 px-4 py-3.5 sm:px-5 sm:py-4 lg:px-6 lg:py-5">
                   <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-sage/30 font-serif text-[17px] font-semibold text-brand">
                     {i + 1}
                   </span>

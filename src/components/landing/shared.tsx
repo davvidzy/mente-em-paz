@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from "react";
+import type { CSSProperties, MouseEvent, ReactNode } from "react";
 
 export type Tone = "canvas" | "surface" | "dark";
 
@@ -27,6 +27,7 @@ export function Section({
       id={id}
       aria-labelledby={labelledBy}
       data-section={id}
+      data-tone={tone}
       className={`section relative scroll-mt-16 ${tones[tone]} ${className}`}
     >
       {children}
@@ -34,9 +35,28 @@ export function Section({
   );
 }
 
-/** Bloco de conteúdo (site estático: sem animação de entrada ao rolar). */
-export function Reveal({ children, className = "", as: Tag = "div" }: { children: ReactNode; className?: string; as?: "div" | "li" }) {
-  return <Tag className={className}>{children}</Tag>;
+/**
+ * Bloco que se revela ao entrar na tela (CSS `view()`, ver index.css; sem suporte, aparece
+ * parado). `i` escalona irmãos (0, 1, 2…); `pop` acrescenta um leve zoom (cards de destaque).
+ */
+export function Reveal({
+  children,
+  className = "",
+  as: Tag = "div",
+  i = 0,
+  pop = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  as?: "div" | "li";
+  i?: number;
+  pop?: boolean;
+}) {
+  return (
+    <Tag className={`reveal ${pop ? "reveal-pop" : ""} ${className}`} style={i ? ({ "--i": i } as CSSProperties) : undefined}>
+      {children}
+    </Tag>
+  );
 }
 
 /** Cabeçalho de seção (sobretítulo opcional + título + texto de apoio). */

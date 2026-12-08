@@ -71,11 +71,13 @@ export function Plans({ tone, onNotice }: { tone: Tone; onNotice: (n: NoticeMess
       <div className="container-page">
         <SectionHead id="planos-title" title={c.title} center />
 
-        <div className="mx-auto mt-12 grid max-w-[920px] gap-5 md:mt-14 md:grid-cols-2 md:items-center md:gap-6">
+        <div className="relative isolate mx-auto mt-12 grid max-w-[920px] gap-5 md:mt-14 md:grid-cols-2 md:items-center md:gap-6 lg:max-w-[1000px] lg:gap-8">
+          {/* aura sálvia atrás do card em destaque (fora do card: ele vira camada própria ao animar) */}
+          <span aria-hidden className="aura art-drift pointer-events-none absolute -left-[8%] top-1/2 -z-10 hidden aspect-square w-[62%] -translate-y-1/2 rounded-full opacity-80 lg:block" />
           {/* Completo primeiro: em cima no celular, à esquerda no desktop. Alinhados pelo centro
               (não esticados): o Completo, mais alto, domina; o Essencial não fica com vazio. */}
-          <PlanCard plan={plans.completo} href={checkoutBaseUrl("completo")} onChoose={chooseCompleto} enabled={ready("completo")} />
-          <PlanCard plan={plans.essencial} href={checkoutBaseUrl("essencial")} onChoose={chooseEssencial} enabled={ready("essencial")} />
+          <PlanCard i={0} plan={plans.completo} href={checkoutBaseUrl("completo")} onChoose={chooseCompleto} enabled={ready("completo")} />
+          <PlanCard i={2} plan={plans.essencial} href={checkoutBaseUrl("essencial")} onChoose={chooseEssencial} enabled={ready("essencial")} />
         </div>
 
         <ul className="mx-auto mt-8 flex max-w-[920px] flex-col items-center gap-2.5 text-center text-[14.5px] font-medium text-brand sm:flex-row sm:justify-center sm:gap-8">
@@ -103,7 +105,7 @@ export function Plans({ tone, onNotice }: { tone: Tone; onNotice: (n: NoticeMess
 /** Soma dos valores dos bônus ({bonus} na frase de fechamento do plano). */
 const bonusTotal = bonuses.items.reduce((sum, b) => sum + b.valueCents, 0);
 
-function PlanCard({ plan, href, onChoose, enabled }: { plan: Plan; href: string | null; onChoose: () => void; enabled: boolean }) {
+function PlanCard({ plan, href, onChoose, enabled, i }: { i: number; plan: Plan; href: string | null; onChoose: () => void; enabled: boolean }) {
   const price = priceParts(plan.priceCents);
   const featured = plan.featured;
   const closing =
@@ -112,15 +114,18 @@ function PlanCard({ plan, href, onChoose, enabled }: { plan: Plan; href: string 
       : null;
   return (
     <Reveal
-      className={`relative flex flex-col overflow-hidden rounded-[20px] ${
+      i={i}
+      pop={featured}
+      className={`relative flex flex-col rounded-[20px] ${
         featured
-          ? "border-2 border-brand bg-white shadow-(--shadow-lift)"
-          : "border border-line bg-canvas/70"
+          ? "border-2 border-brand bg-white shadow-[0_2px_4px_rgb(37_62_67/0.05),0_30px_70px_-34px_rgb(37_62_67/0.45)]"
+          : "lift border border-line bg-canvas/70"
       }`}
     >
+
       {/* faixa no topo do card em destaque (mais peso que uma etiqueta solta) */}
       {plan.tag && (
-        <p className="bg-brand px-4 py-2 text-center text-[12.5px] font-semibold uppercase tracking-[0.1em] text-white">
+        <p className="sheen relative -mt-px overflow-hidden rounded-t-[18px] bg-brand px-4 py-2 text-center text-[12.5px] font-semibold uppercase tracking-[0.1em] text-white">
           {plan.tag}
         </p>
       )}

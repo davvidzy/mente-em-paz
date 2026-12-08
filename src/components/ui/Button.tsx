@@ -13,18 +13,18 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const base =
   "group inline-flex items-center justify-center gap-2.5 text-center font-sans font-semibold leading-snug " +
-  "transition-[background-color,color,border-color,box-shadow] duration-300 ease-(--ease-calm) " +
+  "transition-[background-color,color,border-color,box-shadow,translate,scale] duration-300 ease-(--ease-calm) active:scale-[0.985] " +
   "focus-visible:outline-2 focus-visible:outline-offset-3 disabled:cursor-not-allowed disabled:opacity-55 " +
   "select-none";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-brand text-white shadow-[0_10px_24px_-14px_rgb(25_47_51/0.7)] hover:bg-brand-deep hover:shadow-[0_14px_30px_-14px_rgb(25_47_51/0.75)] focus-visible:outline-brand",
+    "btn-shine bg-brand text-white shadow-[0_10px_24px_-14px_rgb(25_47_51/0.7)] hover:-translate-y-0.5 hover:bg-brand-deep hover:shadow-[0_18px_34px_-14px_rgb(25_47_51/0.8)] focus-visible:outline-brand",
   secondary:
-    "bg-canvas text-brand border border-brand hover:bg-white focus-visible:outline-brand",
+    "bg-canvas text-brand border border-brand hover:-translate-y-0.5 hover:bg-white hover:shadow-(--shadow-soft) focus-visible:outline-brand",
   ghost: "text-brand underline-offset-4 hover:underline focus-visible:outline-brand",
   light:
-    "bg-canvas text-brand hover:bg-white shadow-[0_10px_24px_-14px_rgb(0_0_0/0.5)] focus-visible:outline-canvas",
+    "btn-shine btn-shine-dark bg-canvas text-brand hover:-translate-y-0.5 hover:bg-white shadow-[0_10px_24px_-14px_rgb(0_0_0/0.5)] hover:shadow-[0_18px_34px_-14px_rgb(0_0_0/0.6)] focus-visible:outline-canvas",
 };
 
 const sizes = {
@@ -44,7 +44,7 @@ function Content({ arrow, children }: { arrow?: boolean; children: ReactNode }) 
       {arrow && (
         <ArrowRight
           aria-hidden
-          className="size-[18px] shrink-0"
+          className="size-[18px] shrink-0 transition-transform duration-300 ease-(--ease-calm) group-hover:translate-x-[3px]"
           strokeWidth={2}
         />
       )}

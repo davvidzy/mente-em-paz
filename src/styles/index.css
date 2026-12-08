@@ -100,6 +100,11 @@
   .reading {
     max-width: var(--reading-max);
   }
+  /* Container mais largo para a primeira dobra no computador */
+  .container-wide {
+    width: min(calc(100% - 2 * var(--page-gutter)), 1280px);
+    margin-inline: auto;
+  }
   .section {
     padding-block: var(--section-space);
     /* Seções fora da tela não são montadas (estilo/layout/pintura) até chegarem perto:
@@ -122,12 +127,14 @@
     line-height: 1.17;
     letter-spacing: -0.012em;
   }
+  /* No computador o título de seção cresce (até 46px): antes parava em 34px e ficava
+     pequeno demais perto das colunas largas. No celular continua 27–34px. */
   .t-h2 {
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: clamp(27px, 1.1vw + 22px, 34px);
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    font-size: clamp(27px, 1.7vw + 17px, 46px);
+    line-height: 1.16;
+    letter-spacing: -0.012em;
   }
   .t-h3 {
     font-family: var(--font-serif);
@@ -162,10 +169,19 @@
     letter-spacing: -0.018em;
     color: var(--color-brand-deep);
   }
+  /* Duas colunas (≥1024px): o título pode crescer, pois já não divide a linha com nada */
+  @media (min-width: 1024px) {
+    .hero-title {
+      font-size: clamp(54px, 2.6vw + 30px, 76px);
+      line-height: 1.06;
+      letter-spacing: -0.024em;
+    }
+  }
   /* Destaque do hero: sem itálico e sem marca-texto (legibilidade); só muda o tom */
   .hero-accent {
     display: block; /* a segunda frase sempre começa em nova linha */
     color: var(--color-sage-deep);
+    --d: 170;
   }
 
   /* Destaque tipográfico em títulos (**texto**) */
@@ -309,8 +325,293 @@
 }
 
 /* ───────────── Movimento ─────────────
-   Site estático: sem animações de entrada ou revelação ao rolar. Os únicos movimentos são
-   o carrossel de depoimentos e o giro da roleta (ambos parados com movimento reduzido). */
+   Calmo e lento (curva --ease-calm). Três camadas, todas só com CSS (sem JavaScript, então o
+   HTML pré-renderizado já nasce certo e nada "pisca" na hidratação):
+   1. Abertura da hero: uma sequência única ao carregar (título, texto, mockup, anéis).
+   2. Revelar ao rolar: `animation-timeline: view()`. Navegador sem suporte (Firefox) mostra
+      tudo parado, sem perda. Usa `backwards` e as propriedades `translate`/`opacity`, então
+      depois de revelado o elemento volta ao estado normal e o hover continua funcionando.
+   3. Movimento ambiente bem sutil: luas respirando, brilho à deriva, pensamentos flutuando.
+   Tudo parado com prefers-reduced-motion. */
+@keyframes mp-rise {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+@keyframes mp-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mp-mock-in {
+  from {
+    opacity: 0;
+    translate: 0 44px;
+    scale: 0.965;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes mp-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes mp-breathe {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.035;
+  }
+}
+@keyframes mp-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+@keyframes mp-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+/* `transform` (não `translate`): os brilhos já se posicionam com -translate-1/2 do Tailwind */
+@keyframes mp-drift {
+  from {
+    transform: translate3d(-3%, 2%, 0);
+  }
+  to {
+    transform: translate3d(4%, -3%, 0);
+  }
+}
+@keyframes mp-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes mp-sheen {
+  0%,
+  62% {
+    translate: -120% 0;
+  }
+  100% {
+    translate: 120% 0;
+  }
+}
+@keyframes mp-reveal {
+  from {
+    opacity: 0;
+    translate: 0 34px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes mp-reveal-pop {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+    scale: 0.965;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes mp-progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes mp-parallax {
+  to {
+    translate: 0 90px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1 · Abertura da hero (curta: o texto não pode demorar a aparecer) */
+  .hero-in {
+    animation: mp-rise 0.85s var(--ease-calm) backwards;
+    animation-delay: calc(var(--d, 0) * 1ms);
+  }
+  .hero-mock-in {
+    animation: mp-mock-in 1.3s var(--ease-calm) backwards;
+    animation-delay: calc(var(--d, 0) * 1ms);
+  }
+  .hero-fade {
+    animation: mp-fade 1.6s ease-out backwards;
+    animation-delay: calc(var(--d, 0) * 1ms);
+  }
+  /* anéis e lua se desenham, depois respiram */
+  .ring-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: mp-draw 2.6s var(--ease-calm) 0.15s forwards;
+  }
+  .ring-draw-late {
+    animation-delay: 0.6s;
+  }
+  .art-breathe {
+    animation: mp-breathe 11s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+  .art-spin {
+    animation: mp-spin 180s linear infinite;
+    transform-origin: center;
+  }
+  .art-spin-rev {
+    animation: mp-spin 240s linear infinite reverse;
+    transform-origin: center;
+  }
+  .art-drift {
+    animation: mp-drift 16s ease-in-out infinite alternate;
+  }
+  .art-float {
+    animation: mp-float 9s ease-in-out 1.6s infinite;
+  }
+  .bob {
+    animation: mp-bob 7s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * -2.3s);
+  }
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.22) 50%, transparent 65%);
+    animation: mp-sheen 7s ease-in-out 1s infinite;
+    pointer-events: none;
+  }
+}
+
+/* 2 · Revelar ao rolar + progresso de leitura + paralaxe (só onde o navegador sabe) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: mp-reveal 1s var(--ease-calm) backwards;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 7%) entry calc(62% + var(--i, 0) * 7%);
+    }
+    .reveal-pop {
+      animation-name: mp-reveal-pop;
+    }
+    .mp-progress {
+      animation: mp-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    .hero-parallax {
+      animation: mp-parallax linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+.mp-progress {
+  scale: 0 1;
+  transform-origin: left;
+}
+
+/* ───────────── Acabamento (hover) — só em aparelhos com ponteiro ───────────── */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.28) 50%, transparent 62%);
+  translate: -120% 0;
+  pointer-events: none;
+}
+.btn-shine.btn-shine-dark::before {
+  background: linear-gradient(105deg, transparent 38%, rgb(37 62 67 / 0.08) 50%, transparent 62%);
+}
+@media (hover: hover) {
+  .btn-shine:hover::before {
+    translate: 120% 0;
+    transition: translate 0.9s var(--ease-calm);
+  }
+  .lift {
+    transition:
+      translate 0.45s var(--ease-calm),
+      box-shadow 0.45s var(--ease-calm),
+      border-color 0.45s var(--ease-calm),
+      background-color 0.45s var(--ease-calm);
+  }
+  .lift:hover {
+    translate: 0 -4px;
+    box-shadow: var(--shadow-lift);
+    border-color: rgb(88 115 109 / 0.45);
+  }
+  .nav-link::after {
+    transform: scaleX(0);
+  }
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 8px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-calm);
+}
+
+/* ───────────── Atmosfera: luz suave nos fundos das seções (estática, sem custo) ───────────── */
+.section[data-tone="surface"] {
+  background-image:
+    radial-gradient(58% 55% at 92% -4%, rgb(255 255 255 / 0.6), transparent 72%),
+    radial-gradient(46% 48% at -2% 104%, rgb(165 185 169 / 0.2), transparent 72%);
+}
+.section[data-tone="canvas"] {
+  background-image:
+    radial-gradient(52% 48% at 6% -6%, rgb(215 182 167 / 0.15), transparent 72%),
+    radial-gradient(44% 42% at 102% 102%, rgb(165 185 169 / 0.13), transparent 72%);
+}
+/* Halo atrás do vídeo e do mockup */
+.halo {
+  background: radial-gradient(closest-side, rgb(165 185 169 / 0.34), rgb(165 185 169 / 0.12) 55%, transparent 100%);
+}
+.aura {
+  background: radial-gradient(closest-side, rgb(165 185 169 / 0.4), rgb(215 182 167 / 0.14) 60%, transparent 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -319,6 +620,7 @@
   *::before,
   *::after {
     animation-duration: 1ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
