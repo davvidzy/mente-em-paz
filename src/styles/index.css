@@ -510,6 +510,53 @@
   }
 }
 
+/* Quiz e resultado: entrada curta a cada etapa (a etapa troca a cada toque, então é rápida) */
+@keyframes mp-step {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes mp-pulse {
+  from {
+    scale: 0.92;
+  }
+  to {
+    scale: 1.06;
+  }
+}
+@keyframes mp-ripple {
+  from {
+    scale: 0.8;
+    opacity: 0.55;
+  }
+  to {
+    scale: 2;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .step-in {
+    animation: mp-step 0.6s var(--ease-calm) backwards;
+    animation-delay: calc(var(--d, 0) * 1ms);
+  }
+  .pulse {
+    animation: mp-pulse 2.4s ease-in-out infinite alternate;
+  }
+  .ripple {
+    animation: mp-ripple 2.4s ease-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.8s);
+  }
+}
+/* barra de progresso do quiz (DS: 500ms) */
+.mp-bar {
+  transition: width 0.5s var(--ease-calm);
+}
+
 /* 2 · Revelar ao rolar + progresso de leitura + paralaxe (só onde o navegador sabe) */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

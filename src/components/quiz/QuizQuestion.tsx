@@ -1,4 +1,4 @@
-import { useState, type RefObject } from "react";
+import { useState, type CSSProperties, type RefObject } from "react";
 import { ChevronLeft, Check } from "lucide-react";
 import { questions, quizIntro } from "../../config/quiz";
 import { QuizShell } from "./QuizShell";
@@ -46,7 +46,7 @@ export function QuizQuestion({ index, selected, onAnswer, onBack, headingRef }: 
         aria-valuenow={index + (picked ? 1 : 0)}
       >
         <div
-          className="h-full rounded-full bg-brand"
+          className="mp-bar h-full rounded-full bg-brand"
           style={{ width: `${Math.max(progress, 4)}%` }}
         />
       </div>
@@ -56,16 +56,16 @@ export function QuizQuestion({ index, selected, onAnswer, onBack, headingRef }: 
   return (
     <QuizShell top={top}>
       <section className="flex flex-1 flex-col pt-10 sm:justify-center sm:pb-10 sm:pt-12">
-        <h1 ref={headingRef} tabIndex={-1} className="t-h2 max-w-[22ch]">
+        <h1 ref={headingRef} tabIndex={-1} className="step-in t-h2 max-w-[22ch]">
           {q.title}
         </h1>
-        <fieldset className="mt-8 sm:mt-10">
+        <fieldset className="mt-8 sm:mt-10 lg:mt-12">
           <legend className="sr-only">{q.title}</legend>
           <ul className="flex flex-col gap-3">
-            {q.options.map((o) => {
+            {q.options.map((o, i) => {
               const active = picked === o.id;
               return (
-                <li key={o.id}>
+                <li key={o.id} className="step-in" style={{ "--d": 120 + i * 90 } as CSSProperties}>
                   <button
                     type="button"
                     aria-pressed={active}
@@ -73,10 +73,10 @@ export function QuizQuestion({ index, selected, onAnswer, onBack, headingRef }: 
                       setPicked(o.id);
                       onAnswer(o.id);
                     }}
-                    className={`group flex min-h-16 w-full items-center gap-4 rounded-(--radius-card) border px-5 py-4 text-left text-[16.5px] leading-snug transition-[background-color,border-color,box-shadow] duration-200 sm:text-[17px] ${
+                    className={`group flex min-h-16 w-full items-center gap-4 rounded-(--radius-card) border px-5 py-4 text-left text-[16.5px] leading-snug transition-[background-color,border-color,box-shadow,translate] duration-300 ease-(--ease-calm) sm:text-[17px] lg:min-h-[72px] lg:px-6 lg:text-[18px] ${
                       active
                         ? "border-brand bg-white shadow-(--shadow-soft)"
-                        : "border-line bg-white/70 hover:border-sage-deep/60 hover:bg-white"
+                        : "border-line bg-white/70 hover:-translate-y-0.5 hover:border-sage-deep/60 hover:bg-white hover:shadow-(--shadow-soft)"
                     }`}
                   >
                     <span

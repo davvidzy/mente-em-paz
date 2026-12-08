@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import type { CSSProperties, RefObject } from "react";
 import { Sparkles } from "lucide-react";
 import { preventiveContent, profiles, resultCopy } from "../../config/quiz";
 import type { QuizResult as Result } from "../../lib/classifier";
@@ -29,7 +29,7 @@ export function QuizResult({
   return (
     <QuizShell fit>
       <article className="flex flex-1 flex-col justify-center py-4" data-result>
-        <p className="t-eyebrow">{resultCopy.eyebrow}</p>
+        <p className="step-in t-eyebrow">{resultCopy.eyebrow}</p>
         <h1
           ref={headingRef}
           tabIndex={-1}
@@ -37,7 +37,7 @@ export function QuizResult({
           data-result-title
         >
           {lines.map((l, i) => (
-            <span key={l} className={`block ${i > 0 ? "text-sage-deep" : ""}`}>
+            <span key={l} className={`step-in block ${i > 0 ? "text-sage-deep" : ""}`} style={{ "--d": 120 + i * 160 } as CSSProperties}>
               {l}
             </span>
           ))}
@@ -45,7 +45,8 @@ export function QuizResult({
 
         <section
           aria-labelledby="solucao"
-          className="card mt-[clamp(24px,5dvh,44px)] p-4 shadow-(--shadow-soft) min-[360px]:p-5 sm:p-7"
+          className="step-in card mt-[clamp(24px,5dvh,44px)] p-4 shadow-(--shadow-soft) min-[360px]:p-5 sm:p-7"
+          style={{ "--d": 520 } as CSSProperties}
         >
           <h2 id="solucao" className="flex items-center gap-2 whitespace-nowrap font-sans text-[13.5px] font-semibold text-sage-deep min-[360px]:text-[15px]">
             <Sparkles aria-hidden className="hidden size-4 min-[360px]:block" strokeWidth={1.8} />
